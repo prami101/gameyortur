@@ -205,7 +205,7 @@ button:active{transform:translateY(1px) scale(.985)}
     radial-gradient(circle at 18% 74%,rgba(255,255,255,.07) 0 8px,transparent 9px),
     radial-gradient(circle at 82% 74%,rgba(255,255,255,.07) 0 8px,transparent 9px);
 }
-.platform,.door,.npcWrap,.gem,.sign,.hazard,.plant,.column,.lantern,.flower,.tree,.occluder,.brazier{
+.platform,.door,.npcWrap,.sign,.hazard,.plant,.column,.lantern,.flower,.snowdrop,.tree,.occluder,.brazier,.rock,.grassTuft,.collectible{
   position:absolute;z-index:12;
 }
 .platform{
@@ -243,6 +243,57 @@ button:active{transform:translateY(1px) scale(.985)}
     radial-gradient(circle at 11px 3px,#9caeff 0 4px,transparent 5px),
     radial-gradient(circle at 16px 7px,#d9e1ff 0 4px,transparent 5px);
 }
+
+
+.snowdrop{width:24px;height:28px;pointer-events:none;z-index:14}
+.snowdrop::before{
+  content:"";position:absolute;left:11px;bottom:0;width:2px;height:18px;background:#6d975f;border-radius:2px;
+}
+.snowdrop::after{
+  content:"";position:absolute;left:4px;top:7px;width:18px;height:14px;
+  background:
+    radial-gradient(circle at 6px 6px,#fffef8 0 5px,transparent 5.5px),
+    radial-gradient(circle at 11px 9px,#f6fff8 0 4px,transparent 4.5px),
+    radial-gradient(circle at 14px 6px,#fffef8 0 5px,transparent 5.5px);
+  filter:drop-shadow(0 1px 1px rgba(255,255,255,.35));
+  transform:rotate(12deg);
+}
+.collectible{
+  width:28px;height:28px;display:grid;place-items:center;z-index:19;
+  font-size:22px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.28));
+  animation:floaty 1.7s ease-in-out infinite;
+}
+.collectible::before{
+  content:"♪";
+  color:#f6e7a8;
+  text-shadow:0 0 10px rgba(255,239,162,.35);
+}
+.collectible.collected{display:none}
+
+.rock{
+  width:58px;height:34px;pointer-events:none;z-index:13;
+  background:linear-gradient(180deg,#9aa0ac 0%,#6d7380 65%,#4b505b 100%);
+  border-radius:58% 42% 36% 64% / 62% 58% 42% 38%;
+  box-shadow:0 8px 14px rgba(0,0,0,.16), inset 0 4px 8px rgba(255,255,255,.08);
+}
+.rock.small{transform:scale(.72);opacity:.9}
+.rock::before{
+  content:"";position:absolute;left:10px;top:8px;width:10px;height:5px;border-radius:99px;
+  background:rgba(255,255,255,.18);transform:rotate(-12deg);
+}
+.grassTuft{
+  width:34px;height:28px;pointer-events:none;z-index:14;
+}
+.grassTuft::before,.grassTuft::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:28px;
+  background:
+    linear-gradient(75deg,transparent 0 43%,#7ca26c 43% 49%,transparent 49% 100%),
+    linear-gradient(92deg,transparent 0 46%,#6a925c 46% 52%,transparent 52% 100%),
+    linear-gradient(108deg,transparent 0 38%,#8ab47b 38% 44%,transparent 44% 100%),
+    linear-gradient(122deg,transparent 0 50%,#5d8452 50% 56%,transparent 56% 100%);
+  border-radius:0 0 8px 8px;
+}
+.grassTuft::after{transform:scaleX(.78) translateX(6px);opacity:.9}
 .column{
   width:28px;height:138px;background:linear-gradient(180deg,#c7bca4,#8e8372);
   border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,.18);opacity:.88;
@@ -338,11 +389,6 @@ button:active{transform:translateY(1px) scale(.985)}
     radial-gradient(circle at 42% 60%,#759f6b 0 18px,transparent 19px);
   z-index:18;
 }
-.gem{
-  width:28px;height:28px;display:grid;place-items:center;font-size:22px;
-  filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));animation:floaty 1.7s ease-in-out infinite;
-}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .sign{
   width:124px;height:78px;background:linear-gradient(180deg,#8b673d,#76552f);
   border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:13px;color:#fff4d8;box-shadow:0 8px 20px rgba(0,0,0,.2)
@@ -361,6 +407,8 @@ button:active{transform:translateY(1px) scale(.985)}
 .head{position:absolute;top:16px;left:31px;width:38px;height:50px;background:#f6e2c9;border-radius:46% 46% 50% 50%;z-index:3;box-shadow:inset 0 -4px 0 rgba(0,0,0,.05)}
 .hairline{position:absolute;top:0;left:2px;width:34px;height:11px;background:linear-gradient(180deg,#8a6632,#60431f);border-radius:14px 14px 6px 6px}
 .hair-front{position:absolute;top:12px;left:25px;width:50px;height:18px;background:linear-gradient(180deg,#96703a,#654722);border-radius:18px 18px 8px 8px;z-index:4}
+.npcWrap .npc-headwrap{position:absolute;top:20px;left:18px;width:50px;height:16px;background:linear-gradient(180deg,#c8a96b,#8a6234);border-radius:16px;z-index:5;box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.npcWrap .npc-headwrap::before{content:"";position:absolute;right:4px;top:2px;width:12px;height:10px;border-radius:50%;background:rgba(255,245,220,.22)}
 .eye{position:absolute;top:20px;width:5px;height:5px;background:#4b3428;border-radius:50%}.eye.left{left:8px}.eye.right{right:8px}
 .nose{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:3px;height:9px;background:rgba(168,122,100,.28);border-radius:3px}
 .mouth{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:12px;height:4px;border-bottom:2px solid #95675c;border-radius:0 0 10px 10px}
@@ -632,6 +680,7 @@ const translations = {
     startSmall:"Controles web: ← → mover, ↑ o espacio saltar, E o Enter interactuar. En móvil usa las flechas y E.",
     winTitle:"Ganaste ✨", winText:"Yortur dominó cada instrumento y abrió cada puerta.",
     toastRestart:"Aventura reiniciada", toastDoorLocked:"La puerta está cerrada. Responde la pregunta y toca la melodía.",
+    toastCollect:n=>`Recogiste una nota ${n}`,
     toastWelcome:n=>`Bienvenido al nivel ${n}`, toastOuch:"Ay", doorOpened:"La puerta se abrió",
     msgCorrectTitle:"Correcto", msgCorrectText:"Ahora toca la melodía del instrumento para continuar.",
     msgWrongTitle:"Casi", msgWrongText:"La respuesta no fue correcta. Habla con el guía e inténtalo de nuevo.",
@@ -650,6 +699,7 @@ const translations = {
     startSmall:"Web controls: ← → move, ↑ or space jump, E or Enter interact. On mobile use the arrows and E.",
     winTitle:"You won ✨", winText:"Yortur mastered every instrument and opened every gate.",
     toastRestart:"Adventure restarted", toastDoorLocked:"Door is locked. Answer the question and play the melody.",
+    toastCollect:n=>`You collected a note ${n}`,
     toastWelcome:n=>`Welcome to level ${n}`, toastOuch:"Ouch", doorOpened:"The door opened",
     msgCorrectTitle:"Correct", msgCorrectText:"Now play the instrument melody to continue.",
     msgWrongTitle:"Not quite", msgWrongText:"That answer was incorrect. Speak to the guide and try again.",
@@ -718,7 +768,7 @@ let currentLang = (preferredLang === "es" || preferredLang === "en")
   : ((navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en");
 let texts = translations[currentLang];
 
-const game = {currentLevel:0, quizzesSolved:0, instrumentSolved:0, musicOn:true, running:false, busy:false};
+const game = {currentLevel:0, quizzesSolved:0, instrumentSolved:0, collectedNotes:0, musicOn:true, running:false, busy:false};
 const player = {x:40,y:0,w:100,h:190,vx:0,vy:0,speed:4.4,jump:15,onGround:false};
 const keys = {};
 const levelClasses = ["garden","forest","cave","palace","garden","cave","palace","palace","forest","garden"];
@@ -734,6 +784,15 @@ function focusGame(){
 function getQuestions(){ return questionBank[currentLang]; }
 function getThemes(){ return translations[currentLang].themes; }
 
+
+function buildCollectibles(i, platforms){
+  const base = [
+    {x:136,y:222},{x:252,y:286},{x:486,y:364},{x:812,y:310},{x:1088,y:392},{x:1380,y:334},{x:1688,y:286}
+  ];
+  const bonus = platforms.map((p,idx)=>({x:p.x + Math.max(28, Math.floor(p.w/2)-14), y:p.y + 58 + (idx%2?8:0)}));
+  return [...base, ...bonus].map((c,idx)=>({x:c.x + i*10 + (idx%3)*6, y:c.y + (idx%2)*4, collected:false}));
+}
+
 function makeLevel(i){
   const width = 2180 + i*90, ground=180, npcX=540 + i*110, doorX=width-180;
   const instrument = getQuestions()[i].instrument;
@@ -742,21 +801,11 @@ function makeLevel(i){
     {x:1010,y:344,w:200,h:20},{x:1310,y:286,w:170,h:20},{x:1610,y:238,w:180,h:20}
   ];
   const hazards = i>1?[{x:640,y:26,w:110},{x:1140,y:26,w:120}]:[];
-  const gems = [
-    {x:120 + i*8, y:228, collected:false},
-    {x:240, y:290, collected:false},
-    {x:520, y:368, collected:false},
-    {x:810, y:318, collected:false},
-    {x:1110, y:392, collected:false},
-    {x:1410, y:334, collected:false},
-    {x:1690, y:286, collected:false},
-    {x:doorX - 120, y:246, collected:false}
-  ];
   return {
     width, ground, cls:levelClasses[i], theme:getThemes()[i], instrument,
     sign:{x:90,y:92,text:texts.levelSign(i+1,getThemes()[i])},
     npc:{x:npcX,y:180}, door:{x:doorX,y:180},
-    platforms,hazards,gems, quizDone:false, melodyDone:false, doorUnlocked:false
+    platforms,hazards, collectibles:buildCollectibles(i, platforms), quizDone:false, melodyDone:false, doorUnlocked:false
   };
 }
 let levels = Array.from({length:10}, (_,i)=>makeLevel(i));
@@ -764,11 +813,9 @@ let levels = Array.from({length:10}, (_,i)=>makeLevel(i));
 function rebuildLevelTextsPreservingState(){
   levels = levels.map((lvl,i)=>{
     const fresh = makeLevel(i);
-    if(lvl.gems && fresh.gems){
-      fresh.gems = fresh.gems.map((g,gi)=>Object.assign({}, g, {collected: !!(lvl.gems[gi] && lvl.gems[gi].collected)}));
-    }
     return Object.assign(fresh, {
-      quizDone:lvl.quizDone, melodyDone:lvl.melodyDone, doorUnlocked:lvl.doorUnlocked
+      quizDone:lvl.quizDone, melodyDone:lvl.melodyDone, doorUnlocked:lvl.doorUnlocked,
+      collectibles:(lvl.collectibles||fresh.collectibles).map((c,idx)=>Object.assign({}, fresh.collectibles[idx]||c, {collected:!!c.collected}))
     });
   });
 }
@@ -786,6 +833,31 @@ function renderDecor(levelEl,lvl,idx){
   [[210,152],[690,154],[1220,154],[1780,154]].forEach(([x,y])=>{
     const f=document.createElement("div"); f.className="flower";
     f.style.left=x+'px'; f.style.bottom=y+'px'; levelEl.appendChild(f);
+  });
+
+  [[162,150],[238,151],[604,150],[734,151],[1188,150],[1262,151],[1748,150],[1864,151],[2080,149]].forEach(([x,y],i)=>{
+    const s=document.createElement("div"); s.className="snowdrop";
+    s.style.left=x+'px'; s.style.bottom=y+'px'; levelEl.appendChild(s);
+    if(i % 3 !== 0){
+      const s2=document.createElement("div"); s2.className="snowdrop";
+      s2.style.left=(x+14)+'px'; s2.style.bottom=(y-1)+'px'; s2.style.transform='scale(.86)';
+      levelEl.appendChild(s2);
+    }
+  });
+
+  [[130,150],[310,148],[520,149],[760,150],[980,148],[1180,151],[1420,149],[1660,150],[1910,148]].forEach(([x,y],i)=>{
+    const g=document.createElement("div"); g.className="grassTuft";
+    g.style.left=x+'px'; g.style.bottom=y+'px'; levelEl.appendChild(g);
+    if(i % 2 === 0){
+      const g2=document.createElement("div"); g2.className="grassTuft";
+      g2.style.left=(x+18)+'px'; g2.style.bottom=(y-2)+'px'; g2.style.transform='scale(.82)';
+      levelEl.appendChild(g2);
+    }
+  });
+
+  [[86,154],[268,152],[612,154],[834,152],[1098,154],[1388,152],[1718,154],[2010,152]].forEach(([x,y],i)=>{
+    const r=document.createElement("div"); r.className=`rock ${i%3===0?'small':''}`.trim();
+    r.style.left=x+'px'; r.style.bottom=y+'px'; levelEl.appendChild(r);
   });
 
   if(lvl.cls==="palace"||lvl.cls==="garden"){
@@ -812,7 +884,7 @@ function renderDecor(levelEl,lvl,idx){
   npcWrap.style.bottom=lvl.npc.y+'px';
   npcWrap.innerHTML=`
     <div class="question">?</div>
-    <div class="npc-head"></div><div class="npc-hair"></div>
+    <div class="npc-head"></div><div class="npc-hair"></div><div class="npc-headwrap"></div>
     <div class="npc-eye left"></div><div class="npc-eye right"></div>
     <div class="npc-nose"></div><div class="npc-mouth"></div>
     <div class="npc-arm left"></div><div class="npc-arm right"></div>
@@ -859,14 +931,12 @@ function renderLevels(){
       el.style.width=h.w+'px';
       levelEl.appendChild(el);
     });
-    lvl.gems.forEach((g,gemIdx)=>{
-      if(g.collected) return;
+    (lvl.collectibles||[]).forEach((c,collectIdx)=>{
+      if(c.collected) return;
       const el=document.createElement('div');
-      el.className='gem';
-      el.dataset.gem = String(gemIdx);
-      el.style.left=g.x+'px';
-      el.style.bottom=g.y+'px';
-      el.textContent='💎';
+      el.className='collectible';
+      el.dataset.collectible = collectIdx;
+      el.style.left=c.x+'px'; el.style.bottom=c.y+'px';
       levelEl.appendChild(el);
     });
     renderDecor(levelEl,lvl,idx);
@@ -1130,8 +1200,16 @@ function physics(){
     const onTop = player.x + player.w > p.x && player.x < p.x + p.w && player.y >= p.y && player.y + player.vy <= p.y + 18 && player.vy <= 0;
     if(onTop && player.y <= p.y + 20){ player.y = p.y + p.h; player.vy = 0; player.onGround = true; }
   }
-  lvl.gems.forEach((g,gemIdx)=>{
-    if(!g.collected && overlap(player,{x:g.x,y:g.y,w:28,h:28})) collectGem(gemIdx);
+  (lvl.collectibles||[]).forEach((c,idx)=>{
+    if(c.collected) return;
+    if(overlap(player,{x:c.x-4,y:c.y-4,w:32,h:32})){
+      c.collected = true;
+      game.collectedNotes++;
+      collectSound();
+      const node = activeLevelEl()?.querySelector(`[data-collectible="${idx}"]`);
+      if(node) node.remove();
+      showToast(texts.toastCollect(game.collectedNotes));
+    }
   });
   for(const h of lvl.hazards){
     if(overlap(player,{x:h.x,y:26,w:h.w,h:26})){
@@ -1175,15 +1253,16 @@ function bindMobileControls(){
   });
   window.addEventListener('blur', endAll);
 }
-function normalizeKey(key){
-  if(key==='Left') return 'ArrowLeft';
-  if(key==='Right') return 'ArrowRight';
-  if(key==='Up') return 'ArrowUp';
-  if(key==='Down') return 'ArrowDown';
-  if(key==='Spacebar') return ' ';
-  if(key==='a' || key==='A') return 'ArrowLeft';
-  if(key==='d' || key==='D') return 'ArrowRight';
-  if(key==='w' || key==='W') return 'ArrowUp';
+function normalizeKey(key, code=''){
+  if(code==='ArrowLeft' || key==='Left') return 'ArrowLeft';
+  if(code==='ArrowRight' || key==='Right') return 'ArrowRight';
+  if(code==='ArrowUp' || key==='Up') return 'ArrowUp';
+  if(code==='ArrowDown' || key==='Down') return 'ArrowDown';
+  if(code==='Space' || key==='Spacebar') return ' ';
+  if(key==='a' || key==='A' || code==='KeyA') return 'ArrowLeft';
+  if(key==='d' || key==='D' || code==='KeyD') return 'ArrowRight';
+  if(key==='w' || key==='W' || code==='KeyW') return 'ArrowUp';
+  if(key==='s' || key==='S' || code==='KeyS') return 'ArrowDown';
   return key;
 }
 function shouldIgnoreKeyEvent(e){
@@ -1192,26 +1271,22 @@ function shouldIgnoreKeyEvent(e){
 }
 function handleKeyDown(e){
   if(shouldIgnoreKeyEvent(e)) return;
-  const key = normalizeKey(e.key);
+  const key = normalizeKey(e.key, e.code);
   if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","e","E","Enter"," ","1","2","3","4","5","6","7","a","s","d","f","g","h","j","A","D","W"].includes(e.key) || ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," ","Enter"].includes(key)) e.preventDefault();
   if(e.repeat && ["e","E","Enter","ArrowUp"," ","w","W"].includes(e.key)) return;
   pressKey(key);
 }
 function handleKeyUp(e){
   if(shouldIgnoreKeyEvent(e)) return;
-  releaseKey(normalizeKey(e.key));
+  releaseKey(normalizeKey(e.key, e.code));
 }
-document.addEventListener('keydown', handleKeyDown);
-document.addEventListener('keyup', handleKeyUp);
-window.addEventListener('keydown', handleKeyDown);
-window.addEventListener('keyup', handleKeyUp);
-domGame.addEventListener('keydown', handleKeyDown);
-domGame.addEventListener('keyup', handleKeyUp);
+window.addEventListener('keydown', handleKeyDown, {capture:true});
+window.addEventListener('keyup', handleKeyUp, {capture:true});
 domGame.addEventListener('click', focusGame);
 domGame.addEventListener('pointerdown', focusGame);
 
 function restart(){
-  game.currentLevel=0; game.quizzesSolved=0; game.instrumentSolved=0; game.busy=false; currentInstrumentState=null;
+  game.currentLevel=0; game.quizzesSolved=0; game.instrumentSolved=0; game.collectedNotes=0; game.busy=false; currentInstrumentState=null;
   levels = Array.from({length:10}, (_,i)=>makeLevel(i));
   renderLevels(); resetPlayer(); updateHUD(); winScreen.style.display='none'; instrumentModal.style.display='none'; quizModal.style.display='none'; message.style.display='none';
   if(game.musicOn && audioUnlocked) musicStart(); focusGame(); showToast(texts.toastRestart);
@@ -1242,6 +1317,7 @@ function beep(freq=440,dur=.12,type='sine',vol=.03,when=0){
   o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+dur+.02);
 }
 function jumpSound(){ beep(240,.05,'square',.028); beep(320,.08,'triangle',.018,.03); }
+function collectSound(){ beep(659.25,.08,'triangle',.028); beep(880,.12,'sine',.016,.04); }
 function doorOpenSound(){ beep(392,.10,'triangle',.02); beep(523.25,.14,'triangle',.028,.08); beep(659.25,.18,'triangle',.03,.16); }
 function musicStart(){
   if(!game.musicOn) return;
