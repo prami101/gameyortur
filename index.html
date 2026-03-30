@@ -1175,20 +1175,40 @@ function bindMobileControls(){
   });
   window.addEventListener('blur', endAll);
 }
-document.addEventListener('keydown', e=>{
+function normalizeKey(key){
+  if(key==='Left') return 'ArrowLeft';
+  if(key==='Right') return 'ArrowRight';
+  if(key==='Up') return 'ArrowUp';
+  if(key==='Down') return 'ArrowDown';
+  if(key==='Spacebar') return ' ';
+  if(key==='a' || key==='A') return 'ArrowLeft';
+  if(key==='d' || key==='D') return 'ArrowRight';
+  if(key==='w' || key==='W') return 'ArrowUp';
+  return key;
+}
+function shouldIgnoreKeyEvent(e){
   const tag = (e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '');
-  const editable = e.target && (e.target.isContentEditable || tag==='input' || tag==='textarea' || tag==='select');
-  if(editable) return;
-  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","e","E","Enter"," ","1","2","3","4","5","6","7","a","s","d","f","g","h","j"].includes(e.key)) e.preventDefault();
-  if(e.repeat && ["e","E","Enter","ArrowUp"," "].includes(e.key)) return;
-  pressKey(e.key);
-});
-document.addEventListener('keyup', e=>{
-  const tag = (e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '');
-  const editable = e.target && (e.target.isContentEditable || tag==='input' || tag==='textarea' || tag==='select');
-  if(editable) return;
-  releaseKey(e.key);
-});
+  return !!(e.target && (e.target.isContentEditable || tag==='input' || tag==='textarea' || tag==='select'));
+}
+function handleKeyDown(e){
+  if(shouldIgnoreKeyEvent(e)) return;
+  const key = normalizeKey(e.key);
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","e","E","Enter"," ","1","2","3","4","5","6","7","a","s","d","f","g","h","j","A","D","W"].includes(e.key) || ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," ","Enter"].includes(key)) e.preventDefault();
+  if(e.repeat && ["e","E","Enter","ArrowUp"," ","w","W"].includes(e.key)) return;
+  pressKey(key);
+}
+function handleKeyUp(e){
+  if(shouldIgnoreKeyEvent(e)) return;
+  releaseKey(normalizeKey(e.key));
+}
+document.addEventListener('keydown', handleKeyDown);
+document.addEventListener('keyup', handleKeyUp);
+window.addEventListener('keydown', handleKeyDown);
+window.addEventListener('keyup', handleKeyUp);
+domGame.addEventListener('keydown', handleKeyDown);
+domGame.addEventListener('keyup', handleKeyUp);
+domGame.addEventListener('click', focusGame);
+domGame.addEventListener('pointerdown', focusGame);
 
 function restart(){
   game.currentLevel=0; game.quizzesSolved=0; game.instrumentSolved=0; game.busy=false; currentInstrumentState=null;
